@@ -4,18 +4,15 @@ const path = require('path');
 const { db, initDatabase } = require('./database');
 
 const app = express();
-const PORT = 3000;
+const PORT = 3001;
 
-// Alustetaan tietokanta käynnistyessä
+// Alusta tietokanta
 initDatabase();
 
-// JSON-bodyjen käsittelyä varten (jos myöhemmin lisäät POST/PUT ym.)
-app.use(express.json());
-
-// Palvellaan index.html + mahdolliset muut tiedostot samasta kansiosta
+// Palvellaan index.html ym. tästä samasta kansiosta
 app.use(express.static(path.join(__dirname)));
 
-// GET /plants – hae kaikki kasvit
+// Hae kaikki kasvit
 app.get('/plants', (req, res) => {
   db.all('SELECT * FROM plants', [], (err, rows) => {
     if (err) {
@@ -26,7 +23,7 @@ app.get('/plants', (req, res) => {
   });
 });
 
-// GET /plants/:id – hae yksi kasvi id:n perusteella
+// Hae kasvi ID:llä
 app.get('/plants/:id', (req, res) => {
   const id = req.params.id;
 
@@ -44,7 +41,8 @@ app.get('/plants/:id', (req, res) => {
   });
 });
 
-// Käynnistetään palvelin
+// Käynnistä palvelin
 app.listen(PORT, () => {
-  console.log(`Palvelin käynnissä: http://localhost:${PORT}`);
+  console.log(`Kasvipalvelin käynnissä: http://localhost:${PORT}`);
 });
+

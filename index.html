@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kasvikirjasto 🌿</title>
+  </head>
+  <body>
+    <h1>Kasvikirjasto</h1>
+    <div id="plants">Ladataan kasveja...</div>
+
+    <script>
+      async function loadPlants() {
+        const container = document.getElementById("plants");
+
+        try {
+          const res = await fetch("/plants");
+          const plants = await res.json();
+
+          container.innerHTML = plants
+            .map(
+              (p) =>
+                `<p><strong>${p.name}</strong> – ${p.species} (${p.location || "-"})</p>`
+            )
+            .join("");
+        } catch (e) {
+          console.error(e);
+          container.textContent =
+            "Virhe ladattaessa kasveja. Onhan palvelin käynnissä?";
+        }
+      }
+
+      loadPlants();
+    </script>
+  </body>
+</html>

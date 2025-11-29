@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS plants (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  species TEXT NOT NULL,
+  location TEXT,
+  watering_frequency TEXT,
+  notes TEXT
+)

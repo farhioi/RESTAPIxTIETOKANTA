@@ -2,13 +2,12 @@
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
-// Luodaan / avataan tietokanta plants.db
 const dbPath = path.join(__dirname, 'plants.db');
 const db = new sqlite3.Database(dbPath);
 
 function initDatabase() {
   db.serialize(() => {
-    // 1. Luodaan taulu jos ei ole
+    // Luo taulu
     db.run(
       `CREATE TABLE IF NOT EXISTS plants (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -21,12 +20,11 @@ function initDatabase() {
       (err) => {
         if (err) {
           console.error('Virhe taulua luodessa:', err);
-          return;
         }
       }
     );
 
-    // 2. Tarkistetaan onko taulussa dataa
+    // Tarkista onko dataa
     db.get('SELECT COUNT(*) AS count FROM plants', (err, row) => {
       if (err) {
         console.error('Virhe laskettaessa rivejä:', err);
@@ -38,7 +36,7 @@ function initDatabase() {
 
         const stmt = db.prepare(
           `INSERT INTO plants 
-           (name, species, location, watering_frequency, notes)
+            (name, species, location, watering_frequency, notes)
            VALUES (?, ?, ?, ?, ?)`
         );
 
@@ -47,8 +45,7 @@ function initDatabase() {
           ['Rauhanlilja', 'Spathiphyllum', 'Makuuhuone', 'Kahdesti viikossa', 'Pitää varjosta'],
           ['Kaktus', 'Echinopsis', 'Keittiö', 'Kerran kuussa', 'Kastele harvoin'],
           ['Orkidea', 'Phalaenopsis', 'Kylpyhuone', 'Kerran viikossa', 'Vaatii kosteutta'],
-          ['Joulutähti', 'Euphorbia pulcherrima', 'Olohuone pöytä', 'Kahdesti viikossa', 'Ei pidä vedosta'],
-          ['Peikonlehti mini', 'Monstera adansonii', 'Työpöytä', 'Kerran viikossa', 'Tarvitsee tukikepin']
+          ['Joulutähti', 'Euphorbia pulcherrima', 'Olohuone pöytä', 'Kahdesti viikossa', 'Ei pidä vedosta']
         ];
 
         plants.forEach((p) => stmt.run(p));
@@ -62,7 +59,4 @@ function initDatabase() {
   });
 }
 
-module.exports = {
-  db,
-  initDatabase,
-};
+module.exports = { db, initDatabase };
